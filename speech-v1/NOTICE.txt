@@ -1,0 +1,6 @@
+Transformers.js 2.17.2 by Hugging Face / Xenova (Apache-2.0).
+ONNX Runtime Web, Microsoft (MIT), bundled single-threaded WASM distribution.
+Whisper tiny multilingual, OpenAI (MIT). Quantized ONNX conversion by Xenova (Apache-2.0).
+https://huggingface.co/Xenova/whisper-tiny/tree/5332fcc35e32a33b86612b9a57a89be7906102b1
+Whisper base multilingual, OpenAI (MIT). Quantized ONNX conversion by Xenova (Apache-2.0).
+https://huggingface.co/Xenova/whisper-base/tree/64da57285918e20ea79ea5c88eed7197933abaa8

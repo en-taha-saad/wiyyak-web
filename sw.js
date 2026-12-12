@@ -23,11 +23,18 @@ function isEntry(url) {
   return !url.search && (path === '' || path === 'index.html')
 }
 
+function optionalPack(path) {
+  return /^(?:speech-v1|p3-ocr-v1|import-tools)\/[\w./-]+\.(?:m?js|wasm|onnx|json|gz)$/i.test(
+    path || '',
+  )
+}
+
 function isAsset(url) {
   const path = publicPath(url)
   if (!path || [...url.searchParams.keys()].some((key) => key !== 'v' && key !== 'dpl'))
     return false
   return (
+    optionalPack(path) ||
     localFiles.includes(path) ||
     path === 'app.js' ||
     path === 'styles.css' ||
@@ -189,6 +196,10 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate' || !isAsset(url)) return
   event.respondWith(
     (async () => {
+      if (optionalPack(publicPath(url))) {
+        const saved = await findCached(url.href)
+        if (saved.ok) return saved
+      }
       try {
         // Only explicitly public static files use anonymous requests. All other requests pass through.
         const online = await getPublic(url)

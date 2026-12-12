@@ -1,0 +1,5 @@
+Tesseract.js 6.0.1 (worker) and Tesseract.js-core 6.1.2 (portable LSTM WASM). Apache License 2.0.
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+English and Arabic traineddata from @tesseract.js-data/eng and /ara 1.0.0, 4.0.0_best_int. Apache License 2.0.
+https://github.com/naptha/tessdata
